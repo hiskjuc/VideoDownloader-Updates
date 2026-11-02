@@ -2,7 +2,7 @@
 
 [Setup]
 AppName=VideoDownloader
-AppVersion=1.2.1
+AppVersion=1.3.0
 AppPublisher=VideoDownloader
 
 DefaultDirName={autopf}\VideoDownloader
