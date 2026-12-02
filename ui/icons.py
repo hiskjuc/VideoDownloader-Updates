@@ -1,7 +1,18 @@
+import os
 import sys
+from pathlib import Path
 from PySide6.QtCore import QByteArray, Qt
 from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor
 from PySide6.QtSvg import QSvgRenderer
+
+
+def _get_brand_asset_path(rel_path: str) -> Path:
+    """Resolve caminhos de assets oficiais em desenvolvimento ou empacotados via PyInstaller."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        base_dir = Path(sys._MEIPASS)
+    else:
+        base_dir = Path(__file__).resolve().parent.parent
+    return base_dir / "assets" / "brand" / rel_path
 
 
 def _render_svg_pixmap(svg_str: str, width: int, height: int) -> QPixmap:
@@ -15,29 +26,46 @@ def _render_svg_pixmap(svg_str: str, width: int, height: int) -> QPixmap:
     return pixmap
 
 
+def _render_svg_file_pixmap(svg_path: Path, width: int, height: int) -> QPixmap:
+    svg_text = svg_path.read_text(encoding="utf-8")
+    return _render_svg_pixmap(svg_text, width, height)
+
+
 def _render_svg_icon(svg_str: str, size: int = 24) -> QIcon:
     pixmap = _render_svg_pixmap(svg_str, size, size)
     return QIcon(pixmap)
 
 
+def get_app_icon() -> QIcon:
+    """Retorna o QIcon multirresolução oficial do VANO (Balanced Ribbon)."""
+    ico_path = _get_brand_asset_path("vano-app-icon.ico")
+    if ico_path.is_file():
+        icon = QIcon(str(ico_path))
+        if not icon.isNull():
+            return icon
+
+    svg_path = _get_brand_asset_path(os.path.join("svg", "vano-app-icon.svg"))
+    icon = QIcon()
+    if svg_path.is_file():
+        for sz in (16, 24, 32, 48, 64, 128, 256):
+            icon.addPixmap(_render_svg_file_pixmap(svg_path, sz, sz))
+    return icon
+
+
 def get_app_icon_pixmap(size: int = 56) -> QPixmap:
-    """Retorna o ícone principal do VideoDownloader (retângulo azul arredondado com seta e bandeja)."""
-    svg = f"""
-    <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="appBg" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#0080FF"/>
-          <stop offset="1" stop-color="#0066D6"/>
-        </linearGradient>
-      </defs>
-      <rect width="56" height="56" rx="14" fill="url(#appBg)"/>
-      <!-- Seta de download -->
-      <path d="M28 14V32M28 32L20.5 24.5M28 32L35.5 24.5" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Bandeja com cantos arredondados -->
-      <path d="M17 33.5V36.5C17 37.88 18.12 39 19.5 39H36.5C37.88 39 39 37.88 39 36.5V33.5" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    """
-    return _render_svg_pixmap(svg, size, size)
+    """Retorna o ícone principal oficial do VANO (Balanced Ribbon App Icon)."""
+    svg_path = _get_brand_asset_path(os.path.join("svg", "vano-app-icon.svg"))
+    if svg_path.is_file():
+        return _render_svg_file_pixmap(svg_path, size, size)
+    return QPixmap(size, size)
+
+
+def get_app_symbol_pixmap(size: int = 56) -> QPixmap:
+    """Retorna o símbolo oficial isolado do VANO (Balanced Ribbon sem fundo)."""
+    svg_path = _get_brand_asset_path(os.path.join("svg", "vano-symbol.svg"))
+    if svg_path.is_file():
+        return _render_svg_file_pixmap(svg_path, size, size)
+    return get_app_icon_pixmap(size)
 
 
 def get_home_icon(color: str = "#64748B", size: int = 24, filled: bool = False) -> QIcon:
@@ -283,3 +311,65 @@ def get_warning_pixmap(color: str = "#D97706", size: int = 16) -> QPixmap:
     </svg>
     """
     return _render_svg_pixmap(svg, size, size)
+
+
+def get_sun_icon(color: str = "#64748B", size: int = 16) -> QIcon:
+    return QIcon(get_sun_icon_pixmap(color=color, size=size))
+
+
+def get_moon_icon(color: str = "#64748B", size: int = 16) -> QIcon:
+    return QIcon(get_moon_icon_pixmap(color=color, size=size))
+
+
+def get_refresh_icon(color: str = "#475569", size: int = 16) -> QIcon:
+    svg = f"""
+    <svg viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="23 4 23 10 17 10"/>
+      <polyline points="1 20 1 14 7 14"/>
+      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+    </svg>
+    """
+    return _render_svg_icon(svg, size)
+
+
+def get_external_link_icon(color: str = "#475569", size: int = 16) -> QIcon:
+    svg = f"""
+    <svg viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      <polyline points="15 3 21 3 21 9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+    """
+    return _render_svg_icon(svg, size)
+
+
+def get_info_pixmap(color: str = "#64748B", size: int = 16) -> QPixmap:
+    svg = f"""
+    <svg viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="9.5"/>
+      <line x1="12" y1="16" x2="12" y2="11.5"/>
+      <circle cx="12" cy="8" r="0.8" fill="{color}"/>
+    </svg>
+    """
+    return _render_svg_pixmap(svg, size, size)
+
+
+def get_media_pixmap(color: str = "#2563EB", size: int = 20) -> QPixmap:
+    svg = f"""
+    <svg viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="4" width="20" height="16" rx="3"/>
+      <polygon points="10 9 16 12 10 15 10 9" fill="{color}" stroke="none"/>
+    </svg>
+    """
+    return _render_svg_pixmap(svg, size, size)
+
+
+def get_globe_icon(color: str = "#475569", size: int = 16) -> QIcon:
+    svg = f"""
+    <svg viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+    """
+    return _render_svg_icon(svg, size)

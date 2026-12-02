@@ -1,40 +1,40 @@
 """
-Definições de temas (Light Mode e Dark Mode) para o VideoDownloader.
-Contém paleta de cores, classes de estilo QSS e utilitários de tema.
+Definições de temas (Light Mode e Dark Mode) do Design System VANO.
+Contém paleta de cores em camadas, tokens semânticos e QSS unificado.
 """
 
 LIGHT_PALETTE = {
-    "window_bg": "#EEF2F8",
-    "sidebar_bg": "#F8FAFD",
+    "window_bg": "#F6F8FB",
+    "sidebar_bg": "#FFFFFF",
     "sidebar_border": "#E2E8F0",
     "card_bg": "#FFFFFF",
     "card_border": "#E2E8F0",
     "subcard_bg": "#F8FAFC",
     "subcard_border": "#E2E8F0",
-    "text_primary": "#1E293B",
-    "text_secondary": "#64748B",
+    "text_primary": "#0F172A",
+    "text_secondary": "#475569",
     "text_muted": "#94A3B8",
     "input_bg": "#FFFFFF",
     "input_border": "#CBD5E1",
-    "input_focus_border": "#0078D7",
-    "accent_blue": "#0078D7",
-    "accent_blue_hover": "#0069BA",
-    "accent_blue_pressed": "#005A9E",
-    "accent_blue_disabled": "#A5C8ED",
-    "progress_groove": "#DCE4F0",
-    "progress_chunk": "#0078D7",
-    "status_dot_normal": "#0078D7",
+    "input_focus_border": "#7C3AED",
+    "accent_blue": "#7C3AED",
+    "accent_blue_hover": "#6D28D9",
+    "accent_blue_pressed": "#5B21B6",
+    "accent_blue_disabled": "#C4B5FD",
+    "accent_soft_bg": "#F5F3FF",
+    "accent_soft_border": "#DDD6FE",
+    "progress_groove": "#E2E8F0",
+    "progress_chunk": "#7C3AED",
+    "status_dot_normal": "#7C3AED",
     "status_dot_success": "#10B981",
-    "status_dot_error": "#EF4444",
-    "status_dot_warning": "#F59E0B",
-    "button_cancel": "#DC3545",
-    "button_cancel_hover": "#C82333",
-    "nav_active_bg": "#0078D7",
-    "nav_hover_bg": "#E9ECEF",
+    "status_dot_error": "#DC2626",
+    "status_dot_warning": "#D97706",
+    "button_cancel": "#DC2626",
+    "button_cancel_hover": "#B91C1C",
+    "nav_active_bg": "#7C3AED",
+    "nav_hover_bg": "#EEF2F7",
     "nav_icon_inactive": "#64748B",
     "nav_icon_active": "#FFFFFF",
-    "wave_color_1": "rgba(225, 236, 252, 0.7)",
-    "wave_color_2": "rgba(215, 230, 250, 0.5)",
     "warning_box_bg": "#FFFBEB",
     "warning_box_border": "#FDE68A",
     "warning_title": "#92400E",
@@ -43,41 +43,41 @@ LIGHT_PALETTE = {
 }
 
 DARK_PALETTE = {
-    "window_bg": "#161B22",
-    "sidebar_bg": "#1C2128",
-    "sidebar_border": "#30363D",
-    "card_bg": "#21262D",
-    "card_border": "#30363D",
-    "subcard_bg": "#1A1F26",
-    "subcard_border": "#30363D",
-    "text_primary": "#F0F6FC",
-    "text_secondary": "#8B949E",
-    "text_muted": "#6E7681",
-    "input_bg": "#161B22",
-    "input_border": "#30363D",
-    "input_focus_border": "#388BFD",
-    "accent_blue": "#0078D7",
-    "accent_blue_hover": "#0069BA",
-    "accent_blue_pressed": "#005A9E",
-    "accent_blue_disabled": "#234164",
-    "progress_groove": "#30363D",
-    "progress_chunk": "#0078D7",
-    "status_dot_normal": "#388BFD",
-    "status_dot_success": "#22C55E",
-    "status_dot_error": "#EF4444",
-    "status_dot_warning": "#F59E0B",
-    "button_cancel": "#DC3545",
-    "button_cancel_hover": "#C82333",
-    "nav_active_bg": "#0078D7",
-    "nav_hover_bg": "#2D333B",
-    "nav_icon_inactive": "#8B949E",
+    "window_bg": "#0B0E14",
+    "sidebar_bg": "#10141C",
+    "sidebar_border": "#242B38",
+    "card_bg": "#141923",
+    "card_border": "#242B38",
+    "subcard_bg": "#1A202C",
+    "subcard_border": "#242B38",
+    "text_primary": "#F1F5F9",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B",
+    "input_bg": "#0F131B",
+    "input_border": "#333C4D",
+    "input_focus_border": "#A78BFA",
+    "accent_blue": "#7C3AED",
+    "accent_blue_hover": "#6D28D9",
+    "accent_blue_pressed": "#5B21B6",
+    "accent_blue_disabled": "#3B276B",
+    "accent_soft_bg": "rgba(124, 58, 237, 0.14)",
+    "accent_soft_border": "rgba(167, 139, 250, 0.32)",
+    "progress_groove": "#242B38",
+    "progress_chunk": "#7C3AED",
+    "status_dot_normal": "#A78BFA",
+    "status_dot_success": "#34D399",
+    "status_dot_error": "#F87171",
+    "status_dot_warning": "#FBBF24",
+    "button_cancel": "#EF4444",
+    "button_cancel_hover": "#DC2626",
+    "nav_active_bg": "#7C3AED",
+    "nav_hover_bg": "#222938",
+    "nav_icon_inactive": "#94A3B8",
     "nav_icon_active": "#FFFFFF",
-    "wave_color_1": "rgba(35, 45, 60, 0.6)",
-    "wave_color_2": "rgba(28, 38, 52, 0.4)",
     "warning_box_bg": "rgba(245, 158, 11, 0.10)",
-    "warning_box_border": "rgba(245, 158, 11, 0.30)",
+    "warning_box_border": "rgba(245, 158, 11, 0.28)",
     "warning_title": "#FBBF24",
-    "warning_text": "#D6D3D1",
+    "warning_text": "#CBD5E1",
     "warning_icon": "#F59E0B",
 }
 
@@ -93,14 +93,34 @@ def get_theme_stylesheet(theme: str) -> str:
 
     return f"""
     QWidget {{
-        font-family: "Segoe UI", "SF Pro Display", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        font-family: "Segoe UI Variable", "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         color: {p["text_primary"]};
         outline: none;
     }}
 
-    /* Janela principal e containers */
+    /* Janela principal e scroll */
     #mainWindowWidget {{
         background-color: {p["window_bg"]};
+    }}
+    QScrollArea#pageScrollArea {{
+        background-color: transparent;
+        border: none;
+    }}
+    QScrollArea#pageScrollArea > QWidget > QWidget {{
+        background-color: transparent;
+    }}
+    QScrollBar:vertical {{
+        background: transparent;
+        width: 8px;
+        margin: 2px;
+    }}
+    QScrollBar::handle:vertical {{
+        background: {p["input_border"]};
+        border-radius: 4px;
+        min-height: 24px;
+    }}
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
+        height: 0px;
     }}
 
     /* Barra lateral */
@@ -112,7 +132,7 @@ def get_theme_stylesheet(theme: str) -> str:
     /* Botões da barra lateral */
     QPushButton.navButton {{
         background-color: transparent;
-        border: none;
+        border: 1px solid transparent;
         border-radius: 12px;
         padding: 0px;
     }}
@@ -127,19 +147,36 @@ def get_theme_stylesheet(theme: str) -> str:
     #mainCard {{
         background-color: {p["card_bg"]};
         border: 1px solid {p["card_border"]};
-        border-radius: 14px;
+        border-radius: 16px;
     }}
 
-    /* Subcartões para Pasta e Formato */
+    /* Subcartões para Pasta, Formato, Qualidade e Configurações */
     #subCard {{
         background-color: {p["subcard_bg"]};
         border: 1px solid {p["subcard_border"]};
+        border-radius: 12px;
+    }}
+
+    /* Cartão de mídia identificada */
+    #mediaPreviewCard {{
+        background-color: {p["accent_soft_bg"]};
+        border: 1px solid {p["accent_soft_border"]};
         border-radius: 10px;
+    }}
+    #mediaPreviewTitle {{
+        font-size: 13px;
+        font-weight: 600;
+        color: {p["text_primary"]};
+    }}
+    #mediaPreviewMeta {{
+        font-size: 11px;
+        font-weight: 500;
+        color: {p["text_secondary"]};
     }}
 
     /* Tipografia de Título e Subtítulo */
     #headerTitle {{
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 700;
         color: {p["text_primary"]};
         letter-spacing: -0.3px;
@@ -147,7 +184,7 @@ def get_theme_stylesheet(theme: str) -> str:
     #headerSubtitle {{
         font-size: 13px;
         color: {p["text_secondary"]};
-        margin-top: 2px;
+        margin-top: 1px;
     }}
 
     /* Rótulos dos campos */
@@ -159,19 +196,22 @@ def get_theme_stylesheet(theme: str) -> str:
     #subCardLabel {{
         font-size: 12px;
         font-weight: 600;
-        color: {p["text_primary"]};
+        color: {p["text_secondary"]};
     }}
 
-    /* Campo de URL */
+    /* Campo de URL em destaque */
     #urlInput {{
         background-color: {p["input_bg"]};
-        border: 1.5px solid {p["input_focus_border"]};
-        border-radius: 8px;
-        padding: 10px 14px;
+        border: 1px solid {p["input_border"]};
+        border-radius: 10px;
+        padding: 11px 14px;
         font-size: 13px;
         color: {p["text_primary"]};
         selection-background-color: {p["accent_blue"]};
         selection-color: #FFFFFF;
+    }}
+    #urlInput:hover {{
+        border-color: {p["text_muted"]};
     }}
     #urlInput:focus {{
         border: 1.5px solid {p["input_focus_border"]};
@@ -181,51 +221,51 @@ def get_theme_stylesheet(theme: str) -> str:
     #folderInput {{
         background-color: {p["input_bg"]};
         border: 1px solid {p["input_border"]};
-        border-radius: 6px;
-        padding: 8px 10px;
+        border-radius: 8px;
+        padding: 7px 10px;
         font-size: 12px;
         color: {p["text_primary"]};
     }}
     #folderInput:focus {{
-        border: 1px solid {p["input_focus_border"]};
+        border: 1.5px solid {p["input_focus_border"]};
     }}
 
     /* Botão de escolher pasta */
     #btnBrowse {{
         background-color: {p["card_bg"]};
         border: 1px solid {p["input_border"]};
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 6px;
     }}
     #btnBrowse:hover {{
-        background-color: {p["subcard_bg"]};
+        background-color: {p["nav_hover_bg"]};
         border-color: {p["input_focus_border"]};
     }}
 
-    /* Combobox de Formato */
-    #formatCombo {{
+    /* Combobox de Formato e Qualidade */
+    #formatCombo, #qualityCombo {{
         background-color: {p["input_bg"]};
         border: 1px solid {p["input_border"]};
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 6px 12px;
-        min-height: 20px;
+        min-height: 22px;
         font-size: 12px;
         color: {p["text_primary"]};
     }}
-    #formatCombo:focus {{
-        border: 1px solid {p["input_focus_border"]};
+    #formatCombo:focus, #qualityCombo:focus {{
+        border: 1.5px solid {p["input_focus_border"]};
     }}
-    #formatCombo:disabled {{
+    #formatCombo:disabled, #qualityCombo:disabled {{
         background-color: {p["subcard_bg"]};
         color: {p["text_muted"]};
     }}
-    #formatCombo::drop-down {{
+    #formatCombo::drop-down, #qualityCombo::drop-down {{
         border: none;
         width: 24px;
         subcontrol-origin: padding;
         subcontrol-position: top right;
     }}
-    #formatCombo QAbstractItemView {{
+    #formatCombo QAbstractItemView, #qualityCombo QAbstractItemView {{
         background-color: {p["card_bg"]};
         border: 1px solid {p["card_border"]};
         border-radius: 8px;
@@ -236,11 +276,11 @@ def get_theme_stylesheet(theme: str) -> str:
         outline: 0px;
     }}
 
-    /* Botão Principal BAIXAR */
+    /* Botão Principal BAIXAR / CANCELAR */
     #primaryButton {{
         background-color: {p["accent_blue"]};
         border: none;
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 12px 24px;
         color: #FFFFFF;
         font-size: 14px;
@@ -257,6 +297,13 @@ def get_theme_stylesheet(theme: str) -> str:
         background-color: {p["accent_blue_disabled"]};
         color: {p["text_muted"]};
     }}
+    #primaryButton[state="cancel"] {{
+        background-color: {p["button_cancel"]};
+        color: #FFFFFF;
+    }}
+    #primaryButton[state="cancel"]:hover {{
+        background-color: {p["button_cancel_hover"]};
+    }}
 
     /* Área inferior de status */
     #statusLabel {{
@@ -266,7 +313,7 @@ def get_theme_stylesheet(theme: str) -> str:
     }}
     #percentLabel {{
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 700;
         color: {p["text_secondary"]};
     }}
     #statsLabel {{
@@ -296,7 +343,7 @@ def get_theme_stylesheet(theme: str) -> str:
     #pageSubtitle {{
         font-size: 12px;
         color: {p["text_secondary"]};
-        margin-bottom: 8px;
+        margin-bottom: 6px;
     }}
     #settingSectionTitle {{
         font-size: 13px;
@@ -307,17 +354,16 @@ def get_theme_stylesheet(theme: str) -> str:
     #settingSectionDesc {{
         font-size: 12px;
         color: {p["text_secondary"]};
-        margin-bottom: 6px;
     }}
     QPushButton#secondaryActionButton {{
         background-color: {p["card_bg"]};
         border: 1px solid {p["card_border"]};
-        border-radius: 6px;
-        padding: 8px 16px;
+        border-radius: 8px;
+        padding: 8px 14px;
         color: {p["text_primary"]};
         font-size: 12px;
         font-weight: 600;
-        min-height: 16px;
+        min-height: 18px;
     }}
     QPushButton#secondaryActionButton:hover {{
         background-color: {p["nav_hover_bg"]};
@@ -329,19 +375,18 @@ def get_theme_stylesheet(theme: str) -> str:
         border-color: {p["accent_blue"]};
     }}
 
-
     /* Seletor Segmentado de Modo (Vídeo / Somente Áudio) */
     #modeSelectorContainer {{
         background-color: {p["subcard_bg"]};
         border: 1px solid {p["subcard_border"]};
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 3px;
     }}
     QPushButton.modeButton {{
         background-color: transparent;
         color: {p["text_secondary"]};
         border: none;
-        border-radius: 6px;
+        border-radius: 7px;
         font-size: 12px;
         font-weight: 600;
         padding: 6px 16px;
@@ -359,44 +404,12 @@ def get_theme_stylesheet(theme: str) -> str:
         background-color: {p["accent_blue_hover"]};
     }}
 
-    /* Combobox de Qualidade / Resolução */
-    #qualityCombo {{
-        background-color: {p["input_bg"]};
-        border: 1px solid {p["input_border"]};
-        border-radius: 6px;
-        padding: 6px 12px;
-        min-height: 20px;
-        font-size: 12px;
-        color: {p["text_primary"]};
-    }}
-    #qualityCombo:focus {{
-        border: 1px solid {p["input_focus_border"]};
-    }}
-    #qualityCombo:disabled {{
-        background-color: {p["subcard_bg"]};
-        color: {p["text_muted"]};
-    }}
-    #qualityCombo::drop-down {{
-        border: none;
-        width: 24px;
-        subcontrol-origin: padding;
-        subcontrol-position: top right;
-    }}
-    #qualityCombo QAbstractItemView {{
-        background-color: {p["card_bg"]};
-        border: 1px solid {p["card_border"]};
-        selection-background-color: {p["accent_blue"]};
-        selection-color: #FFFFFF;
-        padding: 4px;
-        border-radius: 6px;
-    }}
-
     /* Painel e Controles de Upscaling (FFmpeg Lanczos) */
     #upscaleContainer {{
         background-color: {p["subcard_bg"]};
         border: 1px solid {p["subcard_border"]};
-        border-radius: 8px;
-        padding: 6px 12px;
+        border-radius: 10px;
+        padding: 8px 12px;
     }}
     QCheckBox#upscaleCheckBox {{
         font-size: 12px;
@@ -428,7 +441,7 @@ def get_theme_stylesheet(theme: str) -> str:
         color: {p["text_primary"]};
     }}
     #upscaleCombo:focus {{
-        border: 1px solid {p["input_focus_border"]};
+        border: 1.5px solid {p["input_focus_border"]};
     }}
     #upscaleCombo:disabled {{
         background-color: {p["subcard_bg"]};
@@ -448,20 +461,19 @@ def get_theme_stylesheet(theme: str) -> str:
         padding: 4px;
         border-radius: 6px;
     }}
-    #upscaleInfoLabel {{
+    #upscaleArrowLabel {{
         color: {p["text_muted"]};
-        font-size: 13px;
-        padding: 2px;
+        font-weight: 700;
     }}
-    #upscaleInfoLabel:hover {{
-        color: {p["accent_blue"]};
+    #upscaleInfoLabel {{
+        padding: 2px;
     }}
 
     /* Aviso de alto consumo de CPU no Upscaling */
     #upscaleWarningBox {{
         background-color: {p["warning_box_bg"]};
         border: 1px solid {p["warning_box_border"]};
-        border-radius: 6px;
+        border-radius: 8px;
         margin-top: 4px;
     }}
     #upscaleWarningTitle {{
@@ -476,10 +488,10 @@ def get_theme_stylesheet(theme: str) -> str:
 
     /* Badges e tags */
     #versionBadge {{
-        background-color: {p["card_bg"]};
-        border: 1.5px solid {p["accent_blue"]};
+        background-color: {p["accent_soft_bg"]};
+        border: 1px solid {p["accent_soft_border"]};
         border-radius: 12px;
-        padding: 4px 14px;
+        padding: 4px 12px;
         font-size: 12px;
         font-weight: 700;
         color: {p["accent_blue"]};

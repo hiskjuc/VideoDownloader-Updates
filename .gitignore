@@ -4,6 +4,7 @@
 
 # 1. Ambientes Virtuais Python
 .venv/
+.venv_backup/
 venv/
 env/
 
@@ -44,3 +45,14 @@ vd_notes_*.md
 vd_checksum_*/
 /ffmpeg.exe
 /ffprobe.exe
+/avcodec-*.dll
+/avdevice-*.dll
+/avfilter-*.dll
+/avformat-*.dll
+/avutil-*.dll
+/swresample-*.dll
+/swscale-*.dll
+
+# 7. Protótipos e experimentos locais (preservados fora do Git)
+/prototype_qml/
+/prototype_web_ui/

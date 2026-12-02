@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="VANO Symbol">
+  <defs>
+    <linearGradient id="vano-ribbon-right" x1="254" y1="412" x2="428" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B21B6"/>
+      <stop offset="46%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="vano-ribbon-left" x1="82" y1="100" x2="342" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B21B6"/>
+      <stop offset="57%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <g id="vano-balanced-ribbon">
+    <path id="ribbon-right-arm" d="M 246.00 420.00 L 266.00 420.00 C 289.09 420.00 308.39 404.60 321.12 376.00 L 439.55 110.00 C 442.00 104.50 439.50 100.00 434.00 100.00 L 394.00 100.00 C 363.00 100.00 333.85 122.80 317.29 160.00 L 256.00 297.66 L 220.00 378.00 C 214.00 398.00 226.00 420.00 246.00 420.00 Z" fill="url(#vano-ribbon-right)"/>
+    <path id="ribbon-left-arm" d="M 78.00 100.00 L 118.00 100.00 C 149.00 100.00 178.15 122.80 194.71 160.00 L 269.51 328.00 C 281.97 356.00 297.94 382.87 308.94 396.87 C 297.28 412.02 282.62 420.00 266.00 420.00 L 246.00 420.00 C 222.91 420.00 203.61 404.60 190.88 376.00 L 72.45 110.00 C 70.00 104.50 72.50 100.00 78.00 100.00 Z" fill="url(#vano-ribbon-left)"/>
+  </g>
+</svg>

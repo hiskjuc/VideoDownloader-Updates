@@ -1,9 +1,10 @@
 ; VideoDownloader_Setup.iss
 
 [Setup]
-AppName=VideoDownloader
-AppVersion=1.3.0
-AppPublisher=VideoDownloader
+AppId=VideoDownloader
+AppName=VANO
+AppVersion=1.4.0
+AppPublisher=VANO
 
 DefaultDirName={autopf}\VideoDownloader
 DefaultGroupName=VideoDownloader
@@ -16,7 +17,8 @@ OutputDir=..\dist-installer
 OutputBaseFilename=VideoDownloader_Setup
 
 SetupIconFile=icon.ico
-UninstallDisplayIcon={app}\VideoDownloader.exe
+UninstallDisplayIcon={app}\vano-app-icon.ico
+ChangesAssociations=yes
 
 Compression=lzma2/ultra64
 SolidCompression=yes
@@ -32,11 +34,12 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "..\dist\VideoDownloader\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "icon.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\assets\brand\vano-app-icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\VideoDownloader"; Filename: "{app}\VideoDownloader.exe"; IconFilename: "{app}\icon.ico"
-Name: "{group}\{cm:UninstallProgram,VideoDownloader}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\VideoDownloader"; Filename: "{app}\VideoDownloader.exe"; Tasks: desktopicon; IconFilename: "{app}\icon.ico"
+Name: "{group}\VANO"; Filename: "{app}\VideoDownloader.exe"; IconFilename: "{app}\vano-app-icon.ico"; AppUserModelID: "VANO.VideoDownloader.Desktop"
+Name: "{group}\{cm:UninstallProgram,VANO}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\VANO"; Filename: "{app}\VideoDownloader.exe"; Tasks: desktopicon; IconFilename: "{app}\vano-app-icon.ico"; AppUserModelID: "VANO.VideoDownloader.Desktop"
 
 [Run]
-Filename: "{app}\VideoDownloader.exe"; Description: "Executar VideoDownloader"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\VideoDownloader.exe"; Description: "Executar VANO"; Flags: nowait postinstall skipifsilent

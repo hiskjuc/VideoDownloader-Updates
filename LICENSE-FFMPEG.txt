@@ -2,24 +2,27 @@
 Aviso de Terceiros / Third-Party Notices: FFmpeg & FFprobe
 ================================================================================
 
-Este software distribui executáveis estáticos pré-compilados do projeto FFmpeg:
-  - ffmpeg.exe (versão 9.0.2-essentials_build-www.gyan.dev)
-  - ffprobe.exe (versão 9.0.2-essentials_build-www.gyan.dev)
+Este software distribui binários compartilhados pré-compilados do projeto FFmpeg:
+  - ffmpeg.exe (versão n9.0.2-982-g836df4e858-20261127, win64-gpl-shared 9.0)
+  - ffprobe.exe (versão n9.0.2-982-g836df4e858-20261127, win64-gpl-shared 9.0)
+  - Bibliotecas compartilhadas: avcodec-63.dll, avdevice-63.dll, avfilter-12.dll,
+    avformat-63.dll, avutil-61.dll, swresample-7.dll, swscale-10.dll
 
 Origem da compilação:
-  Compilado e distribuído por Gyan Doshi (gyan.dev)
-  Website: https://www.gyan.dev/ffmpeg/builds/
-  Repositório de build scripts: https://github.com/GyanD/codexffmpeg
+  Pipeline BtbN/FFmpeg-Builds (autobuild-2026-11-27-12-42)
+  Repositório de receita: https://github.com/BtbN/FFmpeg-Builds
+  Commit da receita: d05871a37b5fc80e00714c708edec35c7b9ebfb0
 
 Código-fonte upstream do FFmpeg correspondente ao build:
-  Git Commit: https://github.com/FFmpeg/FFmpeg/commit/946fcce07b
+  Git Commit: https://github.com/FFmpeg/FFmpeg/commit/836df4e858
   Repositório oficial: https://github.com/FFmpeg/FFmpeg
+  Detalhes de Corresponding Source e SHA-256: third_party/ffmpeg/README.md
 
 Licenciamento:
   Estes binários são compilados com componentes sob a licença GNU General Public
-  License versão 3 (GPLv3) (incluindo bibliotecas como libx264, libx265, entre outras).
-  Em conformidade com a GPLv3, o código-fonte correspondente está integralmente
-  disponível nos repositórios indicados acima.
+  License versão 3 ou posterior (GPLv3+) (--enable-gpl --enable-version3).
+  Em conformidade com a GPLv3 Seção 6, o pacote Corresponding Source é
+  disponibilizado junto à Release pública do VANO.
 
 Abaixo segue o texto completo da GNU General Public License versão 3:
 ================================================================================

@@ -1,8 +1,11 @@
-# scripts/publish_release.ps1
+﻿# scripts/publish_release.ps1
 param (
     [Parameter(Mandatory=$true)][string]$Version,
     [Parameter(Mandatory=$true)][string]$Notes,
-    [Parameter(Mandatory=$true)][string]$InstallerPath
+    [Parameter(Mandatory=$true)][string]$InstallerPath,
+    [Parameter(Mandatory=$true)][string]$CorrespondingSourcePath,
+    [Parameter(Mandatory=$true)][string]$TargetCommit,
+    [switch]$Publish
 )
 
 $ErrorActionPreference = "Stop";
@@ -43,7 +46,19 @@ if ($cleanVersion -notmatch "^\d+\.\d+\.\d+$") {
 }
 
 $tag = "v$cleanVersion";
-Write-Host "--- Preparando publicação da release $tag ---" -ForegroundColor Cyan;
+$cleanTargetCommit = $TargetCommit.Trim().ToLowerInvariant();
+if ($cleanTargetCommit -notmatch "^[0-9a-f]{40}$") {
+    Write-Host "ERRO: TargetCommit inválido '$TargetCommit'. Informe o SHA completo de 40 caracteres hexadecimais." -ForegroundColor Red;
+    exit 1;
+}
+
+if ($Publish) {
+    Write-Host "--- Preparando publicação PÚBLICA da release $tag (commit $cleanTargetCommit) ---" -ForegroundColor Yellow;
+    Write-Host "[MODO PÚBLICO] Parâmetro -Publish informado: a release $tag será publicada PUBLICAMENTE." -ForegroundColor Yellow;
+} else {
+    Write-Host "--- Preparando criação de RASCUNHO (Draft) da release $tag (commit $cleanTargetCommit) ---" -ForegroundColor Cyan;
+    Write-Host "[MODO SEGURO - DRAFT] A release $tag será criada como RASCUNHO (não pública). Use -Publish para publicar publicamente." -ForegroundColor Cyan;
+}
 
 # 1. Validar arquivo do instalador
 if (-not (Test-Path -LiteralPath "$InstallerPath" -PathType Leaf)) {
@@ -59,6 +74,36 @@ if ($installerItem.Name -cne "VideoDownloader_Setup.exe") {
 
 if ($installerItem.Length -le 0) {
     Write-Host "ERRO: O arquivo VideoDownloader_Setup.exe está vazio." -ForegroundColor Red;
+    exit 1;
+}
+
+# 1b. Validar pacote obrigatório de Corresponding Source do FFmpeg
+if ([string]::IsNullOrWhiteSpace($CorrespondingSourcePath)) {
+    Write-Host "ERRO: O parâmetro -CorrespondingSourcePath é obrigatório." -ForegroundColor Red;
+    exit 1;
+}
+
+if (-not (Test-Path -LiteralPath "$CorrespondingSourcePath" -PathType Leaf)) {
+    Write-Host "ERRO: Pacote Corresponding Source não encontrado em: $CorrespondingSourcePath" -ForegroundColor Red;
+    exit 1;
+}
+
+$sourceItem = Get-Item -LiteralPath "$CorrespondingSourcePath";
+$expectedSourceName = "vano-$cleanVersion-ffmpeg-btbn-recipe-and-core-source.zip";
+if ($sourceItem.Name -cne $expectedSourceName) {
+    Write-Host "ERRO: O pacote Corresponding Source deve se chamar exatamente '$expectedSourceName' (recebido: '$($sourceItem.Name)')." -ForegroundColor Red;
+    exit 1;
+}
+
+if ($sourceItem.Length -le 0) {
+    Write-Host "ERRO: O pacote Corresponding Source está vazio: $($sourceItem.FullName)" -ForegroundColor Red;
+    exit 1;
+}
+
+# 1c. Validar existência local do commit alvo no repositório Git
+$gitCommitCheck = Invoke-ExternalCommand { & git cat-file -t "$cleanTargetCommit" 2>&1 };
+if ($gitCommitCheck.ExitCode -ne 0 -or $gitCommitCheck.Output.Trim() -ne "commit") {
+    Write-Host "ERRO: O commit alvo '$cleanTargetCommit' não foi encontrado como commit válido no repositório Git local." -ForegroundColor Red;
     exit 1;
 }
 
@@ -166,7 +211,7 @@ if ($isPrivate -eq "true") {
 # 5. Garantir que a release e a tag ainda não existem (diferenciando 404 de falhas de rede)
 $releaseLookup = Invoke-ExternalCommand { & gh api "repos/$fullRepo/releases/tags/$tag" 2>&1 };
 if ($releaseLookup.ExitCode -eq 0) {
-    Write-Host "ERRO: Já existe uma release publicada para a tag $tag em$fullRepo." -ForegroundColor Red;
+    Write-Host "ERRO: Já existe uma release publicada para a tag $tag em $fullRepo." -ForegroundColor Red;
     exit 1;
 }
 if ($releaseLookup.Output -notmatch "(?i)(HTTP 404|Not Found)") {
@@ -183,6 +228,16 @@ if ($tagLookup.ExitCode -eq 0) {
 if ($tagLookup.Output -notmatch "(?i)(HTTP 404|Not Found)") {
     Write-Host "ERRO: Falha ao verificar tags existentes em ${fullRepo}:" -ForegroundColor Red;
     Write-Host $tagLookup.Output -ForegroundColor Red;
+    exit 1;
+}
+
+# 5b. Confirmar que o commit alvo existe no repositório remoto antes de criar a release
+$remoteCommitLookup = Invoke-ExternalCommand { & gh api "repos/$fullRepo/commits/$cleanTargetCommit" -q ".sha" 2>&1 };
+if ($remoteCommitLookup.ExitCode -ne 0 -or $remoteCommitLookup.Output.Trim().ToLowerInvariant() -ne $cleanTargetCommit) {
+    Write-Host "ERRO: O commit alvo '$cleanTargetCommit' não existe no repositório remoto '$fullRepo'. Faça push do commit antes de executar este script." -ForegroundColor Red;
+    if (-not [string]::IsNullOrWhiteSpace($remoteCommitLookup.Output)) {
+        Write-Host $remoteCommitLookup.Output -ForegroundColor Red;
+    }
     exit 1;
 }
 
@@ -214,15 +269,37 @@ try {
     $utf8NoBom = [System.Text.UTF8Encoding]::new($false);
     [System.IO.File]::WriteAllText($notesTempFile, $notesText, $utf8NoBom);
 
-    # 7. Gerar checksums.txt em UTF-8 sem BOM
+    # 7. Calcular SHA-256 dos dois assets obrigatórios e gerar checksums.txt em UTF-8 sem BOM (nomes planos)
     $hash = (Get-FileHash -LiteralPath "$($installerItem.FullName)" -Algorithm SHA256).Hash.ToLowerInvariant();
-    $checksumLine = "$hash  VideoDownloader_Setup.exe`n";
-    [System.IO.File]::WriteAllText($checksumFile, $checksumLine, $utf8NoBom);
+    $sourceHash = (Get-FileHash -LiteralPath "$($sourceItem.FullName)" -Algorithm SHA256).Hash.ToLowerInvariant();
+    Write-Host "SHA-256 $($installerItem.Name): $hash" -ForegroundColor Gray;
+    Write-Host "SHA-256 $($sourceItem.Name): $sourceHash" -ForegroundColor Gray;
 
-    Write-Host "SHA-256 calculado: $hash" -ForegroundColor Gray;
-    Write-Host "Publicando release $tag em $fullRepo..." -ForegroundColor Cyan;
+    $checksumLines = @(
+        "$hash  $($installerItem.Name)",
+        "$sourceHash  $($sourceItem.Name)"
+    );
+    $checksumContent = ([System.String]::Join("`n", $checksumLines)) + "`n";
+    [System.IO.File]::WriteAllText($checksumFile, $checksumContent, $utf8NoBom);
 
-    $releaseCreate = Invoke-ExternalCommand { & gh release create "$tag" "$($installerItem.FullName)" "$checksumFile" --repo "$fullRepo" --title "VideoDownloader $tag" --notes-file "$notesTempFile" 2>&1 };
+    $releaseAssets = @($installerItem.FullName, $sourceItem.FullName, $checksumFile);
+    $ghReleaseArgs = @(
+        "release", "create", "$tag"
+    ) + $releaseAssets + @(
+        "--repo", "$fullRepo",
+        "--target", "$cleanTargetCommit",
+        "--title", "VANO $tag",
+        "--notes-file", "$notesTempFile"
+    );
+
+    if (-not $Publish) {
+        $ghReleaseArgs += "--draft";
+        Write-Host "Criando RASCUNHO (Draft) da release $tag em $fullRepo (target: $cleanTargetCommit)..." -ForegroundColor Cyan;
+    } else {
+        Write-Host "Publicando release PÚBLICA $tag em $fullRepo (target: $cleanTargetCommit)..." -ForegroundColor Yellow;
+    }
+
+    $releaseCreate = Invoke-ExternalCommand { & gh @ghReleaseArgs 2>&1 };
     if ($releaseCreate.ExitCode -ne 0) {
         Write-Host "ERRO: O comando 'gh release create' falhou:`n$($releaseCreate.Output)" -ForegroundColor Red;
         exit 1;
@@ -231,10 +308,14 @@ try {
     $releaseUrlCheck = Invoke-ExternalCommand { & gh release view "$tag" --repo "$fullRepo" --json url -q ".url" 2>&1 };
     if ($releaseUrlCheck.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($releaseUrlCheck.Output)) {
         Write-Host "AVISO: A release foi criada com sucesso, mas a API falhou ao recuperar o link de confirmação." -ForegroundColor Yellow;
-        Write-Host "Por favor, verifique manualmente no GitHub se a tag '$tag' está visível." -ForegroundColor Yellow;
+        Write-Host "Por favor, verifique manualmente no GitHub se a release '$tag' está visível." -ForegroundColor Yellow;
     } else {
         $releaseUrl =$releaseUrlCheck.Output.Trim();
-        Write-Host "Release publicada e verificada com sucesso!" -ForegroundColor Green;
+        if (-not $Publish) {
+            Write-Host "Rascunho (Draft) criado e verificado com sucesso! Revise no GitHub antes de publicar." -ForegroundColor Green;
+        } else {
+            Write-Host "Release pública criada e verificada com sucesso!" -ForegroundColor Green;
+        }
         Write-Host "URL: $releaseUrl" -ForegroundColor Green;
     }
 }

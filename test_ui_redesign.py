@@ -116,11 +116,43 @@ class TestUIRedesign(unittest.TestCase):
         self.assertIn("#10B981", self.win.lbl_status.styleSheet())
 
         self.win.aplicar_status("● Erro", "erro")
-        self.assertIn("#EF4444", self.win.lbl_status.styleSheet())
+        self.assertIn("#DC2626", self.win.lbl_status.styleSheet())
 
         self.win.set_theme("dark")
         self.win.aplicar_status("● Normal", "normal")
-        self.assertIn("#388BFD", self.win.lbl_status.styleSheet())
+        self.assertIn(get_theme_palette("dark")["status_dot_normal"], self.win.lbl_status.styleSheet())
+
+    def test_media_preview_card_displays_and_clears(self):
+        """Valida que o cartão de mídia identificada exibe título, plataforma e duração sem traduzir metadados."""
+        self.assertTrue(self.win.media_preview_card.isHidden())
+        self.win.input_url.setText("https://www.youtube.com/watch?v=abc12345678")
+        self.win._on_media_info_ready({
+            "sucesso": True,
+            "url": "https://www.youtube.com/watch?v=abc12345678",
+            "title": "Original Video Title",
+            "duration": 125,
+            "extractor": "youtube",
+            "available_resolutions": [("1080p", "1080p (Full HD)")],
+            "max_height": 1080,
+            "max_audio_bitrate": 128,
+        })
+        self.assertFalse(self.win.media_preview_card.isHidden())
+        self.assertEqual(self.win.media_preview_card.lbl_title.text(), "Original Video Title")
+        self.assertIn("Youtube", self.win.media_preview_card.lbl_meta.text())
+        self.assertIn("02:05", self.win.media_preview_card.lbl_meta.text())
+
+        self.win._on_url_text_changed("")
+        self.assertTrue(self.win.media_preview_card.isHidden())
+
+    def test_licenses_section_and_dialog_load(self):
+        """Valida que a seção Licenças de terceiros existe e o visualizador carrega os avisos."""
+        from ui.licenses_dialog import LicensesDialog
+        self.assertIsNotNone(self.win.lbl_licenses_title)
+        self.assertIsNotNone(self.win.btn_view_licenses)
+        dlg = LicensesDialog(theme=self.win.current_theme, parent=self.win)
+        self.assertGreaterEqual(dlg.combo_docs.count(), 4)
+        self.assertIn("Third-Party Notices", dlg.text_viewer.toPlainText())
+        dlg.close()
 
     def test_baixar_button_starts_worker_and_restores_state(self):
         """Regressão: clicar em BAIXAR deve criar e iniciar o DownloadWorker e,
@@ -151,6 +183,41 @@ class TestUIRedesign(unittest.TestCase):
             worker.run()
         self.assertEqual(results[0][0], "erro")
         self.assertIn("boom", results[0][1])
+
+    def test_official_brand_icons_and_ico_resolutions(self):
+        """Valida carregamento do QIcon oficial, pixmaps vetoriais e frames do arquivo ICO."""
+        import struct
+        from pathlib import Path
+        from PySide6.QtCore import QSize
+        from ui.icons import get_app_icon, get_app_icon_pixmap, get_app_symbol_pixmap
+
+        icon = get_app_icon()
+        self.assertFalse(icon.isNull())
+        self.assertFalse(self.win.windowIcon().isNull())
+
+        pm_app = get_app_icon_pixmap(52)
+        self.assertFalse(pm_app.isNull())
+        self.assertEqual(pm_app.size(), QSize(52, 52))
+
+        pm_sym = get_app_symbol_pixmap(48)
+        self.assertFalse(pm_sym.isNull())
+        self.assertEqual(pm_sym.size(), QSize(48, 48))
+
+        for ico_rel in ("assets/brand/vano-app-icon.ico", "installer/icon.ico"):
+            ico_path = Path(ico_rel)
+            self.assertTrue(ico_path.is_file(), f"Missing ICO: {ico_rel}")
+            data = ico_path.read_bytes()
+            _, ico_type, count = struct.unpack_from("<HHH", data, 0)
+            self.assertEqual(ico_type, 1)
+            self.assertEqual(count, 7)
+            sizes = []
+            for idx in range(count):
+                w, h, *_ = struct.unpack_from("<BBBBHHII", data, 6 + idx * 16)
+                sizes.append((256 if w == 0 else w, 256 if h == 0 else h))
+            self.assertEqual(
+                sizes,
+                [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
+            )
 
 
 if __name__ == "__main__":
